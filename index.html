@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="darkreader-lock">
+    <title>A2Z DSA Course Roadmap</title>
+    <style>
+        :root {
+            /* Theme based on the provided image */
+            --primary-color: #404269;
+            /* Dark blue/purple for collapsible headers */
+            --primary-hover-color: #53557E;
+            /* Lighter blue for hover */
+            --success-color: #1a8f47;
+            /* Green for active/completed sections */
+            --success-hover-color: #25a95a;
+            /* Lighter green for hover */
+
+            --medium-gray: #282828;
+            /* Dark grey page background */
+            --white-color: #353535;
+            /* Lighter dark grey for the main container */
+            --border-color: #b0b0b0;
+            /* Borders for tables and elements */
+
+            --text-color: #ffffff;
+            /* Main text color for headings */
+            --dark-gray: #e0e4e8;
+            /* Lighter text for table content */
+            --light-gray: #303030;
+            /* Slightly darker background for table headers */
+
+            --link-color: #8ea1e9;
+            /* Link color */
+            --warning-color: #f5a623;
+            /* Difficulty indicator: Medium (Orange) */
+            --danger-color: #e52d27;
+            /* Difficulty indicator: Hard (Red) */
+
+            --completed-bg-color: rgba(26, 143, 71, 0.1);
+            /* Subtle background for completed rows */
+            --completed-text-color: #63e6be;
+            /* Text color for completed topics */
+
+            --progress-bar-bg: var(--success-color);
+        }
+
+        /* --- Responsive Font Size Setup --- */
+        html {
+            /* Set a base font size for the document. 16px is a common default. */
+            font-size: 16px;
+        }
+
+        /* For tablets and smaller devices */
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+        }
+
+        /* For mobile phones */
+        @media (max-width: 480px) {
+            html {
+                font-size: 12px;
+            }
+
+            /* Further refine heading sizes on very small screens to prevent overflow */
+            h1 {
+                font-size: 2rem;
+            }
+
+            .collapsible {
+                font-size: 1.3rem;
+            }
+
+            .sub-collapsible {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* --- End Responsive Font Size Setup --- */
+
+
+        /* General Body Styling */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--medium-gray);
+            color: var(--text-color);
+            margin: 0;
+            padding: 1rem;
+        }
+
+        /* Main Container for the Roadmap */
+        .container {
+            max-width: 1200px;
+            margin: 1rem auto;
+            background-color: var(--white-color);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Heading Styles */
+        h1 {
+            text-align: center;
+            font-size: 2.25rem;
+            color: var(--text-color);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .roadmap-header {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .roadmap-header h1 {
+            margin-bottom: 0;
+        }
+
+        .toggle-all-btn {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--light-gray);
+            color: var(--text-color);
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .toggle-all-btn:hover {
+            background: #3a3a3a;
+        }
+
+        @media (max-width: 768px) {
+            .toggle-all-btn {
+                position: static;
+                transform: none;
+                display: block;
+                margin: 0.75rem auto 0;
+            }
+        }
+
+        /* Collapsible Section Styles */
+        .collapsible,
+        .sub-collapsible {
+            color: #fff;
+            cursor: pointer;
+            padding: 0.85rem 1.25rem;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            margin-top: 0.75rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            background-color: var(--primary-color);
+        }
+
+        /* Progress Bar Pseudo-element */
+        .collapsible::before,
+        .sub-collapsible::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: var(--progress-width, 0%);
+            background-color: var(--progress-bar-bg);
+            transition: width 0.4s ease-out, background-color 0.4s ease;
+            z-index: 1;
+            /* border-radius: 10px; */
+        }
+
+        .collapsible {
+            font-size: 1.5rem;
+        }
+
+        .sub-collapsible {
+            font-size: 1.2rem;
+        }
+
+        .collapsible:hover,
+        .collapsible.active,
+        .sub-collapsible:hover,
+        .sub-collapsible.active {
+            background-color: var(--primary-hover-color);
+        }
+
+        .collapsible.completed,
+        .sub-collapsible.completed {
+            background-color: var(--success-color);
+        }
+
+        .collapsible.completed:hover,
+        .collapsible.completed.active,
+        .sub-collapsible.completed:hover,
+        .sub-collapsible.completed.active {
+            background-color: var(--success-hover-color);
+        }
+
+        .collapsible-title {
+            flex-grow: 1;
+        }
+
+        .progress-counter {
+            font-size: 0.7em;
+            font-weight: 500;
+            background-color: rgba(0, 0, 0, 0.25);
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            margin-left: 1rem;
+            white-space: nowrap;
+        }
+
+        .collapsible-title,
+        .progress-counter,
+        .collapsible::after,
+        .sub-collapsible::after {
+            position: relative;
+            z-index: 2;
+        }
+
+        .collapsible::after,
+        .sub-collapsible::after {
+            content: '+';
+            font-size: 1.5em;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .collapsible.active::after,
+        .sub-collapsible.active::after {
+            transform: rotate(45deg);
+        }
+
+        .content,
+        .sub-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+            background-color: transparent;
+        }
+
+        .content {
+            border-radius: 0 0 8px 8px;
+            border-top: none;
+            padding: 0 0.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+            border: 1px solid var(--border-color);
+            table-layout: fixed;
+            min-width: 900px;
+            /* Wide enough for the topic, link, solution and done columns */
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.3rem;
+            text-align: center;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        .topic-cell {
+            text-align: left;
+            font-weight: 500;
+            width: 35%;
+            /* Reduced from 40% to make room for extra column */
+        }
+
+        thead th:not(:first-child),
+        tbody td:not(.topic-cell) {
+            width: 7.2%;
+            /* Fits the 7 platform links plus the Solution and Done columns */
+        }
+
+        .topic-title {
+            font-size: 0.95rem;
+            padding: 0.5rem;
+        }
+
+        thead th {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        /* Difficulty & Completion Styles */
+        tr {
+            color: var(--dark-gray);
+        }
+
+        tr.completed {
+            background-color: var(--completed-bg-color) !important;
+            color: var(--completed-text-color) !important;
+        }
+
+        tr.completed a {
+            color: var(--completed-text-color) !important;
+            font-weight: 500;
+        }
+
+        .difficulty-easy td:first-child {
+            box-shadow: inset 5px 0 0 0 var(--success-color);
+        }
+
+        .difficulty-medium td:first-child {
+            box-shadow: inset 5px 0 0 0 var(--warning-color);
+        }
+
+        .difficulty-hard td:first-child {
+            box-shadow: inset 5px 0 0 0 var(--danger-color);
+        }
+
+        /* Link & SVG Styling */
+        .link-cell {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .link-cell:hover {
+            background-color: var(--light-gray);
+        }
+
+        .link-cell a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: -0.5rem -0.4rem;
+            padding: 0.5rem 0.4rem;
+            color: var(--link-color);
+            text-decoration: none;
+            height: 100%;
+        }
+
+        .link-cell svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .na-cell {
+            color: #bdc3c7;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .status-cell {
+            cursor: pointer;
+        }
+
+        .status-checkbox {
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: transparent;
+            margin: auto;
+            font: inherit;
+            color: var(--dark-gray);
+            width: 1.15em;
+            height: 1.15em;
+            border: 0.15em solid currentColor;
+            border-radius: 0.15em;
+            display: grid;
+            place-content: center;
+            pointer-events: none;
+        }
+
+        .status-checkbox::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+            transform: scale(0);
+            transform-origin: bottom left;
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--success-color);
+        }
+
+        .status-checkbox:checked {
+            border-color: var(--success-color);
+        }
+
+        .status-checkbox:checked::before {
+            transform: scale(1);
+        }
+
+        /* --- Solution & Remarks Feature --- */
+        .solution-cell {
+            padding: 0.25rem;
+        }
+
+        .solution-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .solution-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .solution-btn:hover,
+        .solution-btn:focus-visible {
+            background: var(--light-gray);
+            color: var(--text-color);
+            border-color: var(--link-color);
+            outline: none;
+        }
+
+        .solution-btn.has-solution {
+            color: var(--completed-text-color);
+            border-color: rgba(99, 230, 190, 0.5);
+            background: rgba(26, 143, 71, 0.15);
+        }
+
+        .solution-btn.has-solution::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--completed-text-color);
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .solution-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(3px);
+        }
+
+        .solution-modal-overlay[hidden] {
+            display: none;
+        }
+
+        .solution-modal {
+            width: min(760px, 100%);
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+            background: var(--white-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+            padding: 1.25rem;
+        }
+
+        .solution-modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-modal-header h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: var(--text-color);
+        }
+
+        .solution-question-title {
+            margin: 0.25rem 0 0;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .solution-modal-close {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--dark-gray);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .solution-modal-close:hover {
+            background: var(--light-gray);
+            color: var(--text-color);
+        }
+
+        .solution-label {
+            display: block;
+            margin: 0.85rem 0 0.4rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .solution-label .optional {
+            font-weight: 400;
+            color: #9aa0a6;
+        }
+
+        .solution-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 120px;
+            resize: vertical;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: #2b2b2b;
+            color: var(--dark-gray);
+            font: inherit;
+            line-height: 1.5;
+        }
+
+        #solution-text {
+            min-height: 210px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+            font-size: 0.9rem;
+            tab-size: 4;
+        }
+
+        #solution-remarks {
+            min-height: 100px;
+        }
+
+        .solution-textarea:focus {
+            outline: 2px solid var(--link-color);
+            outline-offset: 1px;
+            border-color: var(--link-color);
+        }
+
+        .solution-textarea::placeholder {
+            color: #8b8f96;
+        }
+
+        .remark-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .remark-chip {
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            padding: 0.25rem 0.65rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .remark-chip:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-hover-color);
+            color: #fff;
+        }
+
+        .solution-modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .solution-save-status {
+            color: var(--completed-text-color);
+            font-size: 0.85rem;
+            min-height: 1.2em;
+        }
+
+        .solution-save-status.error {
+            color: #ff8a80;
+        }
+
+        .solution-modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+
+        .solution-action-btn {
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            padding: 0.55rem 1rem;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--light-gray);
+            color: var(--text-color);
+        }
+
+        .solution-action-btn:hover {
+            background: #3a3a3a;
+        }
+
+        .solution-action-btn.primary {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: #fff;
+        }
+
+        .solution-action-btn.primary:hover {
+            background: var(--success-hover-color);
+            border-color: var(--success-hover-color);
+        }
+
+        .solution-action-btn.danger {
+            color: #ff8a80;
+            border-color: rgba(229, 45, 39, 0.55);
+            background: transparent;
+        }
+
+        .solution-action-btn.danger:hover {
+            background: rgba(229, 45, 39, 0.15);
+        }
+
+        .solution-hint {
+            margin: 0.75rem 0 0;
+            color: #9aa0a6;
+            font-size: 0.78rem;
+        }
+
+        @media (max-width: 480px) {
+            .solution-modal {
+                padding: 1rem;
+            }
+
+            .solution-modal-footer {
+                align-items: stretch;
+            }
+
+            .solution-modal-actions {
+                width: 100%;
+            }
+
+            .solution-action-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="roadmap-container" class="container">
+        <h1>Loading Roadmap...</h1>
+    </div>
+
+    <div id="solution-modal" class="solution-modal-overlay" hidden>
+        <div class="solution-modal" role="dialog" aria-modal="true" aria-labelledby="solution-modal-title">
+            <div class="solution-modal-header">
+                <div>
+                    <h2 id="solution-modal-title">Solution &amp; Remarks</h2>
+                    <p id="solution-modal-question" class="solution-question-title"></p>
+                </div>
+                <button type="button" class="solution-modal-close" id="solution-modal-close" aria-label="Close solution dialog">&times;</button>
+            </div>
+            <label class="solution-label" for="solution-text">Your solution</label>
+            <textarea id="solution-text" class="solution-textarea" placeholder="Write your approach, code, or notes here..." spellcheck="false"></textarea>
+            <label class="solution-label" for="solution-remarks">Remarks <span class="optional">(optional)</span></label>
+            <div class="remark-chips" id="remark-chips">
+                <button type="button" class="remark-chip" data-remark="Understood">Understood</button>
+                <button type="button" class="remark-chip" data-remark="Needs revision">Needs revision</button>
+                <button type="button" class="remark-chip" data-remark="Doubt">Doubt</button>
+                <button type="button" class="remark-chip" data-remark="Important">Important</button>
+                <button type="button" class="remark-chip" data-remark="Revise again">Revise again</button>
+            </div>
+            <textarea id="solution-remarks" class="solution-textarea" rows="3" placeholder="Add a remark or pick a quick option above..."></textarea>
+            <p class="solution-hint">Saved only in this browser's local storage. Press Ctrl/Cmd + Enter to save, Esc to close.</p>
+            <div class="solution-modal-footer">
+                <span class="solution-save-status" id="solution-save-status" role="status" aria-live="polite"></span>
+                <div class="solution-modal-actions">
+                    <button type="button" class="solution-action-btn danger" id="solution-delete">Delete</button>
+                    <button type="button" class="solution-action-btn" id="solution-cancel">Close</button>
+                    <button type="button" class="solution-action-btn primary" id="solution-save">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="a2z-data.js"></script>
+    <script>
+        const STORAGE_KEY = 'dsaRoadmapProgress';
+        const SOLUTION_STORAGE_KEY = 'dsaRoadmapSolutions';
+
+        let activeSolutionTopicId = null;
+        let solutionSnapshot = '';
+        let solutionStatusTimer = null;
+
+        const platformLogos = {
+            'BLOG': `<img src="./assets/logo/post.svg" alt="BLOG">`,
+            'YT': `<img src="./assets/logo/yt.svg" alt="YT">`,
+            'TUF': `<img src="./assets/logo/tuf.svg" alt="TUF">`,
+            'GFG': `<img src="./assets/logo/gfg.svg" alt="GFG">`,
+            'CN': `<img src="./assets/logo/cn.svg" alt="CN">`,
+            'LC': `<img src="./assets/logo/lc.svg" alt="LC">`
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadRoadmapData().then(roadmapData => {
+                const progress = loadCompletionState();
+                const solutions = loadSolutions();
+                generateRoadmap(roadmapData, progress, solutions);
+                addEventListeners();
+                setupSolutionFeature();
+            }).catch(handleError);
+        });
+
+        function loadRoadmapData() {
+            return fetch('a2z.json').then(response => {
+                if (!response.ok) throw new Error('Network response was not ok. Make sure a2z.json is in the same folder.');
+                return response.json();
+            }).catch(error => {
+                // Opening index.html directly from disk blocks fetch(), so use the
+                // bundled copy of the data when it is available.
+                if (Array.isArray(window.A2Z_DATA)) {
+                    console.warn('Could not fetch a2z.json; using the bundled offline copy instead.', error);
+                    return window.A2Z_DATA;
+                }
+                throw error;
+            });
+        }
+
+
+
+        function generateRoadmap(data, progress, solutions = {}) {
+            const container = document.getElementById('roadmap-container');
+            let htmlContent = `
+                <div class="roadmap-header">
+                    <h1>A2Z DSA Course Roadmap</h1>
+                    <button type="button" id="toggle-all" class="toggle-all-btn">Expand all</button>
+                </div>`;
+            data.forEach(step => {
+                let totalStepTopics = 0;
+                let completedStepTopics = 0;
+                let subStepsHtml = '';
+                if (step.sub_steps) {
+                    step.sub_steps.forEach(subStep => {
+                        const totalSubStepTopics = subStep.topics.length;
+                        const completedSubStepTopics = subStep.topics.filter(t => progress[t.id]).length;
+                        const isSubStepComplete = totalSubStepTopics > 0 && completedSubStepTopics === totalSubStepTopics;
+                        const subStepProgressClass = isSubStepComplete ? 'completed' : '';
+                        const subStepPercentage = totalSubStepTopics > 0 ? (completedSubStepTopics / totalSubStepTopics) * 100 : 0;
+                        totalStepTopics += totalSubStepTopics;
+                        completedStepTopics += completedSubStepTopics;
+
+                        subStepsHtml += `
+                                <button type="button" class="sub-collapsible ${subStepProgressClass}" style="--progress-width: ${subStepPercentage}%" data-step="${step.step_no}" data-substep="${subStep.sub_step_no}">
+                                    <span class="collapsible-title">${subStep.sub_step_no}. ${subStep.sub_step_title.replace(/\n/g, ' ')}</span>
+                                    <span class="progress-counter">${completedSubStepTopics}/${totalSubStepTopics}</span>
+                                </button>
+                                <div class="sub-content">
+                                    <div class="table-container">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Topic</th>
+                                                    <th title="Blog">BLOG</th>
+
+                                                    <th title="YouTube">YT</th>
+                                                    <th title="LeetCode">LC</th>
+                                                    <th title="GeeksForGeeks">GFG</th>
+                                                    <th title="CodingNinjas">CN</th>
+                                                    <th title="TakeUForward+">TUF</th>
+                                                    <th title="Saved in this browser">Solution</th>
+                                                    <th>Done</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>`;
+                        subStep.topics.forEach(topic => {
+                            const isCompleted = progress[topic.id] || false;
+                            const difficultyClass = getDifficultyClass(topic.difficulty);
+                            const completedClass = isCompleted ? 'completed' : '';
+                            const checkedAttr = isCompleted ? 'checked' : '';
+                            const savedSolution = solutions[topic.id];
+                            const hasSolution = Boolean(savedSolution && (
+                                (savedSolution.solution && savedSolution.solution.trim()) ||
+                                (savedSolution.remarks && savedSolution.remarks.trim())
+                            ));
+
+                            let tags = '';
+                            if (topic.ques_topic) {
+                                try {
+                                    const parsedTags = JSON.parse(topic.ques_topic);
+                                    tags = parsedTags.map(t => t.label).join(', ');
+                                } catch (e) {
+                                    console.error('Failed to parse ques_topic:', topic.ques_topic, e);
+                                }
+                            }
+
+                            subStepsHtml += `
+                                                <tr class="${difficultyClass} ${completedClass}" data-topic-id="${topic.id}">
+                                                    <td class="topic-cell" title="${tags}">
+                                                        <div class="topic-title">${topic.question_title}</div>
+                                                    </td>
+                                                    ${createLinkCell(topic.post_link, 'BLOG')}
+
+                                                    ${createLinkCell(topic.yt_link, 'YT')}
+                                                    ${createLinkCell(topic.lc_link, 'LC')}
+                                                    ${createLinkCell(topic.gfg_link, 'GFG')}
+                                                    ${createLinkCell(topic.cs_link, 'CN')}
+                                                    ${createLinkCell(topic.plus_link, 'TUF')}
+                                                    <td class="solution-cell">
+                                                        <button type="button" class="solution-btn ${hasSolution ? 'has-solution' : ''}" data-solution-id="${topic.id}" data-question-title="${escapeHtml(topic.question_title)}" title="${hasSolution ? 'Edit saved solution and remarks' : 'Add solution and remarks'}" aria-label="${hasSolution ? 'Edit saved solution and remarks for' : 'Add solution and remarks for'} ${escapeHtml(topic.question_title)}">
+                                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm8 1.6V8h4.4L14 3.6zM8 12h8v1.6H8V12zm0 3.6h8V17H8v-1.4zm0-7.2h4v1.6H8V8.4z"/></svg>
+                                                        </button>
+                                                    </td>
+                                                    <td class="status-cell">
+                                                        <input type="checkbox" class="status-checkbox" data-id="${topic.id}" ${checkedAttr}>
+                                                    </td>
+                                                </tr>`;
+                        });
+                        subStepsHtml += `
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>`;
+                    });
+                }
+                const isStepComplete = totalStepTopics > 0 && completedStepTopics === totalStepTopics;
+                const stepProgressClass = isStepComplete ? 'completed' : '';
+                const stepPercentage = totalStepTopics > 0 ? (completedStepTopics / totalStepTopics) * 100 : 0;
+                htmlContent += `
+                            <button type="button" class="collapsible ${stepProgressClass}" style="--progress-width: ${stepPercentage}%" data-step="${step.step_no}">
+                                <span class="collapsible-title">Step ${step.step_no}: ${step.step_title}</span>
+                                <span class="progress-counter">${completedStepTopics}/${totalStepTopics}</span>
+                            </button>
+                            <div class="content">${subStepsHtml}</div>`;
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        function createLinkCell(url, label) {
+            if (url) {
+                const logo = platformLogos[label] || label;
+                return `<td class="link-cell"><a href="${url}" target="_blank" rel="noopener noreferrer" title="${label}">${logo}</a></td>`;
+            } else {
+                return `<td class="na-cell">-</td>`;
+            }
+        }
+
+        function getDifficultyClass(difficulty) {
+            return ['difficulty-easy', 'difficulty-medium', 'difficulty-hard'][difficulty] || '';
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        function loadCompletionState() {
+            try {
+                const savedProgress = localStorage.getItem(STORAGE_KEY);
+                return savedProgress ? JSON.parse(savedProgress) : {};
+            } catch (e) {
+                console.error("Failed to load progress from localStorage", e);
+                return {};
+            }
+        }
+
+        function saveCompletionState(progress) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+            } catch (e) {
+                console.error("Failed to save progress to localStorage", e);
+            }
+        }
+
+        function loadSolutions() {
+            try {
+                const savedSolutions = localStorage.getItem(SOLUTION_STORAGE_KEY);
+                return savedSolutions ? JSON.parse(savedSolutions) : {};
+            } catch (e) {
+                console.error('Failed to load solutions from localStorage', e);
+                return {};
+            }
+        }
+
+        function saveSolutions(solutions) {
+            try {
+                localStorage.setItem(SOLUTION_STORAGE_KEY, JSON.stringify(solutions));
+                return true;
+            } catch (e) {
+                console.error('Failed to save solutions to localStorage', e);
+                return false;
+            }
+        }
+
+        function updateCounters(element) {
+            const progress = loadCompletionState();
+            const subStepContent = element.closest('.sub-content');
+            if (subStepContent) {
+                const subStepButton = subStepContent.previousElementSibling;
+                const topicsInSubStep = Array.from(subStepContent.querySelectorAll('.status-checkbox'));
+                const totalSubStep = topicsInSubStep.length;
+                const completedSubStep = topicsInSubStep.filter(cb => progress[cb.dataset.id]).length;
+                subStepButton.querySelector('.progress-counter').textContent = `${completedSubStep}/${totalSubStep}`;
+
+                const subStepPercentage = totalSubStep > 0 ? (completedSubStep / totalSubStep) * 100 : 0;
+                subStepButton.style.setProperty('--progress-width', `${subStepPercentage}%`);
+                subStepButton.classList.toggle('completed', totalSubStep > 0 && completedSubStep === totalSubStep);
+            }
+            const mainContent = element.closest('.content');
+            if (mainContent) {
+                const mainStepButton = mainContent.previousElementSibling;
+                const topicsInStep = Array.from(mainContent.querySelectorAll('.status-checkbox'));
+                const totalStep = topicsInStep.length;
+                const completedStep = topicsInStep.filter(cb => progress[cb.dataset.id]).length;
+                mainStepButton.querySelector('.progress-counter').textContent = `${completedStep}/${totalStep}`;
+
+                const stepPercentage = totalStep > 0 ? (completedStep / totalStep) * 100 : 0;
+                mainStepButton.style.setProperty('--progress-width', `${stepPercentage}%`);
+                mainStepButton.classList.toggle('completed', totalStep > 0 && completedStep === totalStep);
+            }
+        }
+
+        function setupSolutionFeature() {
+            const overlay = document.getElementById('solution-modal');
+            const remarksText = document.getElementById('solution-remarks');
+
+            document.getElementById('solution-save').addEventListener('click', saveActiveSolution);
+            document.getElementById('solution-delete').addEventListener('click', deleteActiveSolution);
+            document.getElementById('solution-cancel').addEventListener('click', () => closeSolutionModal());
+            document.getElementById('solution-modal-close').addEventListener('click', () => closeSolutionModal());
+
+            overlay.addEventListener('click', event => {
+                if (event.target === overlay) closeSolutionModal();
+            });
+
+            document.querySelectorAll('.remark-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const phrase = chip.dataset.remark;
+                    const current = remarksText.value.trim();
+                    if (!current.includes(phrase)) {
+                        remarksText.value = current ? `${current}\n${phrase}` : phrase;
+                    }
+                    remarksText.focus();
+                });
+            });
+
+            document.addEventListener('keydown', event => {
+                if (overlay.hidden) return;
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closeSolutionModal();
+                } else if ((event.ctrlKey || event.metaKey) && (event.key === 'Enter' || event.key.toLowerCase() === 's')) {
+                    event.preventDefault();
+                    saveActiveSolution();
+                }
+            });
+        }
+
+        function openSolutionModal(topicId, questionTitle) {
+            const stored = loadSolutions()[topicId] || {};
+            activeSolutionTopicId = topicId;
+            document.getElementById('solution-modal-question').textContent = questionTitle || '';
+            document.getElementById('solution-text').value = stored.solution || '';
+            document.getElementById('solution-remarks').value = stored.remarks || '';
+            solutionSnapshot = getSolutionFormSnapshot();
+            document.getElementById('solution-delete').hidden = !(
+                (stored.solution && stored.solution.trim()) ||
+                (stored.remarks && stored.remarks.trim())
+            );
+            setSolutionStatus('');
+
+            const modal = document.getElementById('solution-modal');
+            modal.hidden = false;
+            document.body.classList.add('modal-open');
+            document.getElementById('solution-text').focus();
+        }
+
+        function closeSolutionModal(force = false) {
+            const modal = document.getElementById('solution-modal');
+            if (modal.hidden) return;
+            if (!force && getSolutionFormSnapshot() !== solutionSnapshot) {
+                if (!window.confirm('You have unsaved changes. Close without saving?')) return;
+            }
+            modal.hidden = true;
+            document.body.classList.remove('modal-open');
+            activeSolutionTopicId = null;
+            setSolutionStatus('');
+            if (solutionStatusTimer) {
+                clearTimeout(solutionStatusTimer);
+                solutionStatusTimer = null;
+            }
+        }
+
+        function getSolutionFormSnapshot() {
+            return JSON.stringify({
+                solution: document.getElementById('solution-text').value,
+                remarks: document.getElementById('solution-remarks').value
+            });
+        }
+
+        function saveActiveSolution() {
+            if (!activeSolutionTopicId) return;
+
+            const solution = document.getElementById('solution-text').value;
+            const remarks = document.getElementById('solution-remarks').value;
+            const hasContent = Boolean(solution.trim() || remarks.trim());
+            const solutions = loadSolutions();
+
+            if (hasContent) {
+                solutions[activeSolutionTopicId] = {
+                    solution,
+                    remarks,
+                    updatedAt: new Date().toISOString()
+                };
+            } else {
+                delete solutions[activeSolutionTopicId];
+            }
+
+            if (!saveSolutions(solutions)) {
+                setSolutionStatus('Could not save. Your browser storage may be full.', true);
+                return;
+            }
+
+            solutionSnapshot = getSolutionFormSnapshot();
+            document.getElementById('solution-delete').hidden = !hasContent;
+            updateSolutionButton(activeSolutionTopicId, hasContent);
+            setSolutionStatus(hasContent ? 'Saved in local storage ✓' : 'Empty solution removed');
+        }
+
+        function deleteActiveSolution() {
+            if (!activeSolutionTopicId) return;
+
+            const solutions = loadSolutions();
+            if (!solutions[activeSolutionTopicId]) {
+                document.getElementById('solution-text').value = '';
+                document.getElementById('solution-remarks').value = '';
+                solutionSnapshot = getSolutionFormSnapshot();
+                setSolutionStatus('Nothing is saved for this question yet.');
+                return;
+            }
+
+            if (!window.confirm('Delete the saved solution and remarks for this question?')) return;
+
+            delete solutions[activeSolutionTopicId];
+            if (!saveSolutions(solutions)) {
+                setSolutionStatus('Could not delete. Your browser storage may be unavailable.', true);
+                return;
+            }
+
+            document.getElementById('solution-text').value = '';
+            document.getElementById('solution-remarks').value = '';
+            solutionSnapshot = getSolutionFormSnapshot();
+            document.getElementById('solution-delete').hidden = true;
+            updateSolutionButton(activeSolutionTopicId, false);
+            setSolutionStatus('Deleted from local storage');
+        }
+
+        function updateSolutionButton(topicId, hasContent) {
+            document.querySelectorAll('.solution-btn').forEach(button => {
+                if (button.dataset.solutionId !== topicId) return;
+                button.classList.toggle('has-solution', hasContent);
+                button.title = hasContent ? 'Edit saved solution and remarks' : 'Add solution and remarks';
+                button.setAttribute(
+                    'aria-label',
+                    `${hasContent ? 'Edit saved solution and remarks for' : 'Add solution and remarks for'} ${button.dataset.questionTitle || ''}`
+                );
+            });
+        }
+
+        function setSolutionStatus(message, isError = false) {
+            const status = document.getElementById('solution-save-status');
+            if (!status) return;
+            status.textContent = message;
+            status.classList.toggle('error', isError);
+            if (solutionStatusTimer) {
+                clearTimeout(solutionStatusTimer);
+                solutionStatusTimer = null;
+            }
+            if (message) {
+                solutionStatusTimer = window.setTimeout(() => {
+                    status.textContent = '';
+                    status.classList.remove('error');
+                    solutionStatusTimer = null;
+                }, 3000);
+            }
+        }
+
+        function addEventListeners() {
+            const container = document.getElementById('roadmap-container');
+            const toggleAllBtn = document.getElementById('toggle-all');
+
+            function updateToggleAllLabel() {
+                if (!toggleAllBtn) return;
+                const hasExpanded = container.querySelector('.collapsible.active, .sub-collapsible.active');
+                toggleAllBtn.textContent = hasExpanded ? 'Collapse all' : 'Expand all';
+            }
+
+            container.addEventListener('click', function (event) {
+                const solutionButton = event.target.closest('.solution-btn[data-solution-id]');
+                if (solutionButton) {
+                    openSolutionModal(solutionButton.dataset.solutionId, solutionButton.dataset.questionTitle);
+                    return;
+                }
+
+                const collapsible = event.target.closest('.collapsible, .sub-collapsible');
+                const statusCell = event.target.closest('.status-cell');
+
+                if (collapsible) {
+                    collapsible.classList.toggle('active');
+                    const content = collapsible.nextElementSibling;
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        const parentContent = content.closest('.content');
+                        if (parentContent && parentContent.style.maxHeight) {
+                            parentContent.style.maxHeight = (parentContent.scrollHeight + content.scrollHeight) + "px";
+                        }
+                    }
+                    updateToggleAllLabel();
+                }
+
+                if (statusCell) {
+                    const checkbox = statusCell.querySelector('.status-checkbox');
+                    if (checkbox) {
+                        checkbox.checked = !checkbox.checked;
+                        const topicId = checkbox.dataset.id;
+                        const isChecked = checkbox.checked;
+                        const progress = loadCompletionState();
+                        progress[topicId] = isChecked;
+                        saveCompletionState(progress);
+                        checkbox.closest('tr').classList.toggle('completed', isChecked);
+                        updateCounters(checkbox);
+                    }
+                }
+            });
+
+            if (toggleAllBtn) {
+                toggleAllBtn.addEventListener('click', function () {
+                    const allButtons = Array.from(container.querySelectorAll('.collapsible, .sub-collapsible'));
+                    const hasExpanded = allButtons.some(b => b.classList.contains('active'));
+
+                    if (!hasExpanded) {
+                        // Expand nested sections first so parent scrollHeights are correct.
+                        const subButtons = Array.from(container.querySelectorAll('.sub-collapsible'));
+                        subButtons.forEach(btn => {
+                            btn.classList.add('active');
+                            const content = btn.nextElementSibling;
+                            if (content) content.style.maxHeight = "none";
+                        });
+
+                        const mainButtons = Array.from(container.querySelectorAll('.collapsible'));
+                        mainButtons.forEach(btn => {
+                            btn.classList.add('active');
+                            const content = btn.nextElementSibling;
+                            if (content) content.style.maxHeight = "none";
+                        });
+                    } else {
+                        const allContents = Array.from(container.querySelectorAll('.content, .sub-content'));
+                        allButtons.forEach(btn => btn.classList.remove('active'));
+                        allContents.forEach(c => c.style.maxHeight = null);
+                    }
+
+                    updateToggleAllLabel();
+                });
+            }
+
+            updateToggleAllLabel();
+        }
+
+        function handleError(error) {
+            console.error('Error:', error);
+            const container = document.getElementById('roadmap-container');
+            container.innerHTML = `
+                <h1>Error</h1>
+                <p>Could not load the roadmap. Please ensure 'a2z.json' is in the same directory and correctly formatted.</p>
+                <p><em>${error.message}</em></p>`;
+        }
+    </script>
+</body>
+
+</html>
