@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="darkreader-lock">
-    <title>A2Z DSA Course Roadmap</title>
+    <title>Striver's A2Z DSA Sheet</title>
     <style>
         :root {
             /* Theme based on the provided image */
@@ -782,7 +782,7 @@
             const container = document.getElementById('roadmap-container');
             let htmlContent = `
                 <div class="roadmap-header">
-                    <h1>A2Z DSA Course Roadmap</h1>
+                    <h1>Striver's A2Z DSA Sheet</h1>
                     <button type="button" id="toggle-all" class="toggle-all-btn">Expand all</button>
                 </div>`;
             data.forEach(step => {
@@ -801,7 +801,7 @@
 
                         subStepsHtml += `
                                 <button type="button" class="sub-collapsible ${subStepProgressClass}" style="--progress-width: ${subStepPercentage}%" data-step="${step.step_no}" data-substep="${subStep.sub_step_no}">
-                                    <span class="collapsible-title">${subStep.sub_step_no}. ${subStep.sub_step_title.replace(/\n/g, ' ')}</span>
+                                    <span class="collapsible-title">${subStep.sub_step_no}. ${escapeHtml(subStep.sub_step_title.replace(/\n/g, ' '))}</span>
                                     <span class="progress-counter">${completedSubStepTopics}/${totalSubStepTopics}</span>
                                 </button>
                                 <div class="sub-content">
@@ -844,9 +844,9 @@
                             }
 
                             subStepsHtml += `
-                                                <tr class="${difficultyClass} ${completedClass}" data-topic-id="${topic.id}">
-                                                    <td class="topic-cell" title="${tags}">
-                                                        <div class="topic-title">${topic.question_title}</div>
+                                                <tr class="${difficultyClass} ${completedClass}" data-topic-id="${escapeHtml(topic.id)}">
+                                                    <td class="topic-cell" title="${escapeHtml(tags)}">
+                                                        <div class="topic-title">${escapeHtml(topic.question_title)}</div>
                                                     </td>
                                                     ${createLinkCell(topic.post_link, 'BLOG')}
 
@@ -861,7 +861,7 @@
                                                         </button>
                                                     </td>
                                                     <td class="status-cell">
-                                                        <input type="checkbox" class="status-checkbox" data-id="${topic.id}" ${checkedAttr}>
+                                                        <input type="checkbox" class="status-checkbox" data-id="${escapeHtml(topic.id)}" ${checkedAttr}>
                                                     </td>
                                                 </tr>`;
                         });
@@ -877,7 +877,7 @@
                 const stepPercentage = totalStepTopics > 0 ? (completedStepTopics / totalStepTopics) * 100 : 0;
                 htmlContent += `
                             <button type="button" class="collapsible ${stepProgressClass}" style="--progress-width: ${stepPercentage}%" data-step="${step.step_no}">
-                                <span class="collapsible-title">Step ${step.step_no}: ${step.step_title}</span>
+                                <span class="collapsible-title">Step ${step.step_no}: ${escapeHtml(step.step_title)}</span>
                                 <span class="progress-counter">${completedStepTopics}/${totalStepTopics}</span>
                             </button>
                             <div class="content">${subStepsHtml}</div>`;
@@ -888,7 +888,7 @@
         function createLinkCell(url, label) {
             if (url) {
                 const logo = platformLogos[label] || label;
-                return `<td class="link-cell"><a href="${url}" target="_blank" rel="noopener noreferrer" title="${label}">${logo}</a></td>`;
+                return `<td class="link-cell"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(label)}">${logo}</a></td>`;
             } else {
                 return `<td class="na-cell">-</td>`;
             }
