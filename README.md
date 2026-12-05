@@ -4,7 +4,7 @@ A local clone of the A2Z sheet, updated with the current content from
 <https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet> (495 topics across
 20 steps and 84 sub-steps). Every question has a **Solution** button that opens a
 dialog where you can save your solution/notes and remarks. Everything is stored
-in your browser's `localStorage`.
+in your browser's `localStorag`.
 
 ## Run it
 
